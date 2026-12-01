@@ -1,0 +1,157 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: firebrick;
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+}
+
+header {
+    background-color: rgb(89, 89, 89);
+    color: wheat;
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer {
+    background-color: rgb(89, 89, 89);
+    color: blue;
+    padding: 16px 32px;
+    text-align: right;
+    font-size: 16px;
+    position: relative;
+    width: 100%;
+    margin-top: auto;
+}
+
+h1 {
+    font-family: orbitron, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    flex: 1;
+}
+
+#hamburger_menu {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+    margin-left: 16px;
+
+}
+
+#hamburger_checkbox {
+    display: none;
+}
+
+#hamburger_icon {
+    display: none;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    flex: none;
+}
+
+nav a {
+    font-family: comic sans ms sans-serif;
+    font-size: 18px;
+    color: black;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a :hover {
+    background: beige;
+    color: black;
+}
+
+nav a.active_nav {
+    background: gray;
+    color: black;
+}
+
+@media only screen and (max-width: 768px) {
+    #hamburger_menu {
+        display: block;
+    }
+
+    #hamburger_icon {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        background-color: azure;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        z-index: 999;
+        border-radius: 0 0 8px 8px;
+    }
+
+
+#hamburger_checkbox:checked + nav {
+        display: flex;
+    }
+
+    nav a {
+        padding: 16px;
+        border-radius: 0;
+        font-size: 19px;
+        text-align: center;
+    }
+}
+
+@media only screen and (min-width: 769px) {
+    #hamburger_menu {
+        display: none;
+    }
+
+    nav {
+        display: flex !important;
+        flex-direction: row;
+        gap: 32px;
+        position: static;
+        width: auto;
+        background: none;
+    }
+}
+
+sr-only {
+  position: absolute !important; /* remove from normal layout */
+  width: 1px !important;         /* tiny width */
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;       /* offset margin */
+  overflow: hidden !important;   /* hide overflow */
+  clip: rect(0, 0, 0, 0) !important;   /* clip visible area (older browsers) */
+  clip-path: inset(50%) !important;    /* clip visible area (modern browsers) */
+  white-space: nowrap !important;      /* prevent wrapping */
+  border: 0 !important;                /* no border */
+}
